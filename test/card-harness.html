@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Card harness</title>
+<style>body{font:14px system-ui;margin:16px;background:#f4f4f4}body.dark{background:#212121;color:#eee}iframe{border:1px solid #ccc;border-radius:12px;display:block;margin-top:12px;background:transparent}</style></head>
+<body><!-- Local stand-in for the ChatGPT host: answers ui/initialize and sends the tool result. Serve mcp/ and open /test/card-harness.html?c=<case>&theme=dark&w=375 -->
+<div id="ctl"></div><iframe id="f" src="../lib/card.html" width="700" height="200"></iframe>
+<script>
+var q=new URLSearchParams(location.search),c=q.get('c')||'potty-en-10w',theme=q.get('theme')||'light',f=document.getElementById('f');
+if(q.get('w'))f.width=q.get('w');if(q.get('h'))f.height=q.get('h');if(q.get('bare')){document.body.style.margin='0';document.body.style.background=theme==='dark'?'#0F2521':'#fff';document.getElementById('ctl').style.display='none';f.style.border='0';f.style.borderRadius='0';f.style.marginTop='0';}if(theme==='dark')document.body.className='dark';
+var F={};var ready=fetch('fixtures.json').then(r=>r.json()).then(function(x){F=x;
+  document.getElementById('ctl').innerHTML=Object.keys(F).map(k=>'<a href="?c='+k+'&theme='+theme+'&w='+(q.get('w')||700)+'">'+k+'</a>').join(' · ');
+});
+  window.addEventListener('message',function(e){var m=e.data;if(!m||m.jsonrpc!=='2.0')return;
+    if(m.method==='ui/initialize')f.contentWindow.postMessage({jsonrpc:'2.0',id:m.id,result:{protocolVersion:'2026-01-26',hostInfo:{name:'harness',version:'1'},hostCapabilities:{openLinks:{}},hostContext:{theme:theme,locale:'en'}}},'*');
+    if(m.method==='ui/notifications/initialized')ready.then(()=>f.contentWindow.postMessage({jsonrpc:'2.0',method:'ui/notifications/tool-result',params:{content:[],structuredContent:F[c]}},'*'));
+    if(m.method==='ui/notifications/size-changed'&&!q.get('h'))f.height=m.params.height;
+    if(m.method==='ui/open-link'){window.lastLink=m.params.url;f.contentWindow.postMessage({jsonrpc:'2.0',id:m.id,result:{}},'*');}
+  });
+</script></body></html>

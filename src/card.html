@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DogsLife</title>
+<style>
+/* DogsLife card for ChatGPT. Lane styles follow content/assets/viz.css; colours are the site tokens (dark) plus a light set. */
+:root{--ink:#16302A;--ink-soft:#3F5A51;--ink-faint:#5F7A70;--bg:#FFFFFF;--bg-deep:#F3F7F4;--track:#E2ECE6;--track-night:#D3E0DA;--night-edge:#B9CFC5;
+  --card-border:#D5E3DC;--primary:#2F7A5A;--on-primary:#FFFFFF;--btn2:#E8F2EC;--btn2-ink:#16302A;--dot-bg:#FFFFFF;--potty:#E0A800;--sleep:#3E9A6C;--food:#D08A2E;--move:#6E9A1F}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#F3F5F0;--ink-soft:#B4C8BE;--ink-faint:#86A396;--bg:#0F2521;--bg-deep:#0A1A17;--track:#1a302b;--track-night:#0c1b18;--night-edge:#2b4a42;
+  --card-border:#34584E;--primary:#9FD6B4;--on-primary:#0D3324;--btn2:#19332D;--btn2-ink:#F3F5F0;--dot-bg:#0F2521;--potty:#FFD66B;--sleep:#9FD6B4;--food:#F4B860;--move:#B8D86B}}
+:root[data-theme=dark]{--ink:#F3F5F0;--ink-soft:#B4C8BE;--ink-faint:#86A396;--bg:#0F2521;--bg-deep:#0A1A17;--track:#1a302b;--track-night:#0c1b18;--night-edge:#2b4a42;
+  --card-border:#34584E;--primary:#9FD6B4;--on-primary:#0D3324;--btn2:#19332D;--btn2-ink:#F3F5F0;--dot-bg:#0F2521;--potty:#FFD66B;--sleep:#9FD6B4;--food:#F4B860;--move:#B8D86B}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+main{padding:16px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hd svg{width:32px;height:32px;flex:none}
+.hd b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.hd h1{margin:0;font-size:1.05rem;line-height:1.25;font-weight:800}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rows li{display:grid;gap:1px}
+.rows strong{font-size:.78rem;font-weight:800;color:var(--ink-faint)}
+.rows span{color:var(--ink)}
+@media(min-width:520px){.rows li{grid-template-columns:11em 1fr;gap:12px}}
+h2{margin:16px 0 8px;font-size:.95rem;font-weight:800}
+.list{list-style:none;margin:0;padding:0;columns:2 14em;column-gap:20px}
+.list li{display:flex;gap:10px;break-inside:avoid;padding:2px 0;color:var(--ink-soft)}
+.list time{font-variant-numeric:tabular-nums;font-weight:800;color:var(--ink);min-width:3.2em}
+.list .n{font-style:italic}
+p{margin:12px 0 0}
+.note{font-size:.85rem;color:var(--ink-faint)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acts a{display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;font-weight:800;font-size:.9rem;text-decoration:none}
+.acts .a1{background:var(--primary);color:var(--on-primary)}
+.acts .a2{background:var(--btn2);color:var(--btn2-ink);border:1px solid var(--card-border)}
+.src{margin-top:10px;font-size:.75rem;color:var(--ink-faint)}
+.err{padding:12px 14px;border-radius:12px;background:var(--bg-deep);border:1px solid var(--card-border)}
+.wait{color:var(--ink-faint)}
+/* lanes */
+.v-sleep{--c:var(--sleep)}.v-potty{--c:var(--potty)}.v-food{--c:var(--food)}.v-move{--c:var(--move)}
+.v-lanes{margin:14px 0 4px;padding:14px;border-radius:16px;background:var(--bg-deep);border:1px solid var(--card-border)}
+.v-lh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px;font-weight:900;font-size:.92rem}
+.v-lh small{font-size:.76rem;font-weight:700;color:var(--ink-faint);text-align:end}
+.v-segs{display:flex;flex-wrap:wrap;gap:12px 8px}
+.v-seg{flex:1 1 100%;min-width:0}
+.v-seg-h{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.v-tk{position:relative;height:30px;border-radius:15px;background:var(--track)}
+.v-night .v-tk{background:var(--track-night);box-shadow:inset 0 0 0 1px var(--night-edge)}
+.v-dot{position:absolute;top:4px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--c);background:var(--dot-bg)}
+.v-dot.v-maybe{border-style:dashed;background:transparent}
+.v-fill{position:absolute;top:5px;bottom:5px;border-radius:10px;background:var(--c)}
+.v-fill.v-soft{opacity:.45;background:repeating-linear-gradient(135deg,var(--c) 0 5px,transparent 5px 9px)}
+.v-fill.v-mid{opacity:.62;margin-left:2px}
+.v-tl-l{position:relative;height:18px;margin-top:4px}
+.v-tl-l.v-2{height:34px}
+.v-t{position:absolute;top:0;transform:translateX(-50%);font-size:.7rem;font-weight:800;color:var(--ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+.v-t.v-r2{top:16px}.v-t.v-hide{visibility:hidden}
+.v-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:.76rem;color:var(--ink-faint)}
+.v-key span{display:inline-flex;align-items:center;gap:6px}
+.v-key i{width:12px;height:12px;border-radius:50%;border:2px solid var(--c)}
+.v-key i.v-maybe{border-style:dashed}
+.v-key i.v-sq{border-radius:3px;background:var(--c);border:0}
+.v-key i.v-bar{width:4px;height:14px;border-radius:2px;border:0;background:var(--ink)}
+.v-mark{position:absolute;top:-3px;bottom:-3px;width:4px;margin-left:-2px;border-radius:2px;background:var(--ink);box-shadow:0 0 0 2px var(--bg-deep)}
+.v-fill.v-open{border-radius:10px 0 0 10px;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+@media(min-width:520px){.v-seg{flex:var(--g) 1 0}}
+[dir=rtl] .v-dot{margin-left:0;margin-right:-11px}
+[dir=rtl] .v-fill.v-mid{margin-left:0;margin-right:2px}
+[dir=rtl] .v-mark{margin-left:0;margin-right:-2px}
+[dir=rtl] .v-fill.v-open{border-radius:0 10px 10px 0;-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent);mask-image:linear-gradient(270deg,#000 55%,transparent)}
+[dir=rtl] .v-seg-h span:last-child{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] .v-t{transform:translateX(50%);unicode-bidi:plaintext}
+</style></head>
+<body><main id="root"><p class="wait">DogsLife…</p></main>
+<script>
+(function(){
+  var root=document.getElementById('root'),last=null,SIDE='left',relayout=null,rid=0,pending={};
+  var LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#163630"/><g fill="#9FD6B4"><circle cx="24" cy="21" r="5.2"/><circle cx="40" cy="21" r="5.2"/><circle cx="15.5" cy="31.5" r="4.8"/><circle cx="48.5" cy="31.5" r="4.8"/><ellipse cx="32" cy="41" rx="11.5" ry="10"/></g><ellipse cx="28" cy="37.5" rx="2.6" ry="1.7" fill="#DDF7E6"/></svg>';
+  function node(tag,cls,text){var n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+
+  // MCP Apps bridge (JSON-RPC over postMessage to the host), with ChatGPT's window.openai as fallback.
+  function send(msg){try{window.parent.postMessage(msg,'*');}catch(e){}}
+  function request(method,params){var id=++rid;send({jsonrpc:'2.0',id:id,method:method,params:params});return new Promise(function(ok){pending[id]=ok;setTimeout(function(){if(pending[id]){delete pending[id];ok(null);}},3000);});}
+  function notify(method,params){send({jsonrpc:'2.0',method:method,params:params});}
+  function theme(ctx){if(ctx&&ctx.theme)document.documentElement.setAttribute('data-theme',ctx.theme);}
+  window.addEventListener('message',function(ev){
+    if(ev.source!==window.parent)return;var m=ev.data;if(!m||m.jsonrpc!=='2.0')return;
+    if(m.id!=null&&pending[m.id]&&!m.method){var p=pending[m.id];delete pending[m.id];p(m.result||null);return;}
+    if(m.method==='ui/notifications/tool-result')show(m.params&&m.params.structuredContent);
+    else if(m.method==='ui/notifications/host-context-changed')theme(m.params);
+  });
+  function open(url){
+    if(window.openai&&window.openai.openExternal){try{window.openai.openExternal({href:url});return;}catch(e){}}
+    request('ui/open-link',{url:url}).then(function(r){if(!r||r.isError)window.open(url,'_blank','noopener');});
+  }
+  var ro=new ResizeObserver(function(){notify('ui/notifications/size-changed',{height:Math.ceil(document.documentElement.scrollHeight)});relayout&&relayout();});
+  ro.observe(document.body);
+
+  // Lane picture: the same renderer as content/tools/*.js on the website.
+  function lane(o){
+    var fig=node('figure','v-lanes v-'+o.lane);fig.setAttribute('role','img');fig.setAttribute('aria-label',o.aria);
+    var h=node('div','v-lh');h.appendChild(node('span',null,o.title));if(o.sub)h.appendChild(node('small',null,o.sub));fig.appendChild(h);
+    var segs=node('div','v-segs'),rows=[];fig.appendChild(segs);
+    o.segs.forEach(function(s){
+      var len=s.to-s.from,sg=node('div','v-seg'+(s.night?' v-night':''));sg.style.setProperty('--g',String(len));
+      if(s.head){var hd=node('div','v-seg-h');hd.appendChild(node('span',null,s.head[0]));hd.appendChild(node('span',null,s.head[1]||''));sg.appendChild(hd);}
+      var tk=node('div','v-tk'),ll=node('div','v-tl-l'),labs=[];sg.appendChild(tk);sg.appendChild(ll);
+      function fr(m){return Math.max(0,Math.min(1,(m-s.from)/len));}
+      function at(f){return 'calc(11px + (100% - 22px) * '+f.toFixed(4)+')';}
+      (s.fills||[]).forEach(function(x){var e=node('span','v-fill'+(x.soft?' v-soft':'')+(x.mid?' v-mid':'')+(x.open?' v-open':''));e.style[SIDE]=at(fr(x.a));e.style.width='calc((100% - 22px) * '+(fr(x.b)-fr(x.a)).toFixed(4)+')';tk.appendChild(e);});
+      (s.dots||[]).forEach(function(d){var e=node('span','v-dot'+(d.maybe?' v-maybe':''));e.style[SIDE]=at(fr(d.m));tk.appendChild(e);if(d.t)labs.push({f:fr(d.m),t:d.t});});
+      (s.marks||[]).forEach(function(m){var e=node('span','v-mark');e.style[SIDE]=at(fr(m));tk.appendChild(e);});
+      (s.labels||[]).forEach(function(d){labs.push({f:fr(d.m),t:d.t});});
+      labs.forEach(function(x){x.el=node('span','v-t',x.t);x.el.style[SIDE]=at(x.f);ll.appendChild(x.el);});
+      rows.push({ll:ll,labs:labs});segs.appendChild(sg);
+    });
+    if(o.key){var k=node('div','v-key');o.key.forEach(function(x){var s=node('span');s.appendChild(node('i',x.cls));s.appendChild(document.createTextNode(x.t));k.appendChild(s);});fig.appendChild(k);}
+    relayout=function(){rows.forEach(function(r){
+      var w=r.ll.clientWidth,end=[-1e9,-1e9],two=false;
+      r.labs.slice().sort(function(a,b){return a.f-b.f;}).forEach(function(x){
+        var lw=x.el.offsetWidth,c=11+(w-22)*x.f,l=c-lw/2;x.el.className='v-t';
+        if(l>=end[0]+6)end[0]=c+lw/2;else if(l>=end[1]+6){end[1]=c+lw/2;x.el.className='v-t v-r2';two=true;}else x.el.className='v-t v-hide';
+      });
+      r.ll.className='v-tl-l'+(two?' v-2':'');
+    });};
+    return fig;
+  }
+
+  function link(cls,l){var a=node('a',cls,l.label);a.href=l.url;a.target='_blank';a.rel='noopener';a.addEventListener('click',function(e){e.preventDefault();open(l.url);});return a;}
+
+  // c = the tool's structuredContent (see mcp/src/format.ts Card). Treated as untrusted: text only, links must be https.
+  function show(c){
+    if(!c||typeof c!=='object'||!c.links)return;
+    if(JSON.stringify(c)===last)return;last=JSON.stringify(c);
+    var rtl=c.dir==='rtl';SIDE=rtl?'right':'left';document.documentElement.dir=rtl?'rtl':'ltr';if(c.language)document.documentElement.lang=c.language;
+    root.innerHTML='';relayout=null;
+    var hd=root.appendChild(node('div','hd'));hd.innerHTML=LOGO;var hw=hd.appendChild(node('div'));hw.appendChild(node('b',null,'DogsLife'));hw.appendChild(node('h1',null,c.title));
+    if(!c.ok){root.appendChild(node('p','err',c.message));}
+    else{
+      var ol=root.appendChild(node('ol','rows'));
+      (c.rows||[]).forEach(function(r){var li=ol.appendChild(node('li'));li.appendChild(node('strong',null,r.label));li.appendChild(node('span',null,r.value));});
+      if(c.lane)root.appendChild(lane(c.lane));
+      if(c.list){root.appendChild(node('h2',null,c.listTitle));var l=root.appendChild(node('ol','list'));
+        c.list.forEach(function(x){var li=l.appendChild(node('li',x.night?'n':null)),t=li.appendChild(node('time',null,x.time));t.setAttribute('datetime',x.time);li.appendChild(node('span',null,x.label));});}
+      if(c.pattern)root.appendChild(node('p',null,c.pattern));
+      (Array.isArray(c.notes)?c.notes:[]).forEach(function(n){root.appendChild(node('p','note',n));});
+      root.appendChild(node('p','note',c.note));
+    }
+    var acts=root.appendChild(node('div','acts'));
+    [['a1',c.links.calculator],['a2',c.links.app]].forEach(function(x){if(x[1]&&/^https:\/\//.test(x[1].url))acts.appendChild(link(x[0],x[1]));});
+    root.appendChild(node('p','src',c.links.sources));
+    relayout&&relayout();
+  }
+
+  // Start: ChatGPT may already have the result on window.openai; otherwise do the MCP Apps handshake and wait for it.
+  if(window.openai){theme({theme:window.openai.theme});if(window.openai.toolOutput)show(window.openai.toolOutput);
+    window.addEventListener('openai:set_globals',function(){theme({theme:window.openai.theme});window.openai.toolOutput&&show(window.openai.toolOutput);});}
+  request('ui/initialize',{appInfo:{name:'dogslife-card',version:'1.0.0'},appCapabilities:{},protocolVersion:'2026-01-26'}).then(function(r){
+    if(r&&r.hostContext)theme(r.hostContext);
+    notify('ui/notifications/initialized',{});
+  });
+})();
+</script></body></html>
