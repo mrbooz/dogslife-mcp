@@ -2,6 +2,8 @@
 
 Puppy and dog care calculators for AI assistants, from [DogsLife](https://dogslifeapp.com), the dog and puppy tracker for Android and iPhone.
 
+[![DogsLife: Puppy & Dog Calculators MCP server](https://mcprush.com/badge/dogslife-mcp/card.svg)](https://mcprush.com/to/dogslife-mcp?ref=badge)
+
 - **Endpoint:** `https://dogslifeapp.com/mcp` (Streamable HTTP, read-only, no sign-in)
 - **MCP Registry:** `com.dogslifeapp/dogslife`
 - **Languages:** answers come back in the language the user writes in (23 languages)
