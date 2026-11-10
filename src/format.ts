@@ -5,7 +5,6 @@ import { potty, sleep, fmt, Potty, Sleep, walk, feeding, adultSize, humanAge, En
 
 type Lang = keyof typeof S;
 export const LANGS = Object.keys(S) as Lang[];
-const PLAY = 'https://play.google.com/store/apps/details?id=com.mrbooz.dogslife';
 const SITE = 'https://dogslifeapp.com';
 const PLAN_LINK = true;
 
@@ -28,6 +27,8 @@ export function pickLang(...cands: (string | undefined)[]): Lang {
 
 const f = (s: string, o: Record<string, string | number>) => String(s).replace(/\{(\w+)\}/g, (_, k) => (o[k] != null ? String(o[k]) : ''));
 const num = (x: number, dec: string) => String(Math.round(x * 10) / 10).replace('.', dec);
+// The site's /get picks the phone's store (assistants can't tell us the device): content/build_content.py write_get_page. server.ts retags src per assistant.
+const getApp = (tool: string) => `${SITE}/get?tool=${tool}&src=chatgpt`;
 const utm = (campaign: string) => `utm_source=chatgpt&utm_medium=app&utm_campaign=${campaign}`;
 
 export type Row = { label: string; value: string };
@@ -51,7 +52,7 @@ export function pottyCard(ageWeeks: number, wake: string, bed: string, lang: Lan
   // The /plan handoff (plan in the install referrer) is off on the site until the app reads it (site.json planLink);
   // set PLAN_LINK = true together with that flag. /plan keeps src (chatgpt; server.ts retags it per assistant) as utm_source.
   const plan = r && PLAN_LINK ? `${SITE}/plan?v=1&tool=potty&age_w=${r.weeks}&wake=${fmt(r.wake)}&bed=${fmt(r.bed)}&src=chatgpt`
-    : `${PLAY}&referrer=${encodeURIComponent(utm('potty'))}`;
+    : getApp('potty');
   const card: Card = { tool: 'potty', language: lang, dir: L.dir, ok: !!r, title: L.potty.title, rows: [], note: t.note,
     links: { calculator: { label: L.open_calc, url: `${L.potty.url}?${q}${utm('potty')}` }, app: { label: r && PLAN_LINK ? L.plan_cta : L.get_app, url: plan }, sources: L.sources } };
   if (!r) { card.message = t.invalid; return { card, r }; }
@@ -80,7 +81,7 @@ export function sleepCard(age: number, unit: 'weeks' | 'months', wake: string, b
   const r = sleep(age, unit, wake, bed);
   const card: Card = { tool: 'sleep', language: lang, dir: L.dir, ok: !!r, title: L.sleep.title, rows: [], note: t.note,
     links: { calculator: { label: L.open_calc, url: `${L.sleep.url}?${utm('sleep')}` },
-      app: { label: L.get_app, url: `${PLAY}&referrer=${encodeURIComponent(utm('sleep'))}` }, sources: L.sources } };
+      app: { label: L.get_app, url: getApp('sleep') }, sources: L.sources } };
   if (!r) { card.message = t.invalid; return { card, r }; }
   const b = r.band, n = (x: number) => num(x, dec);
   card.rows = [
@@ -111,7 +112,7 @@ function baseCard(tool: ToolKey, lang: Lang, note: string, calcQuery = ''): Card
   const L = S[lang];
   return { tool, language: lang, dir: L.dir, ok: true, title: L[tool].title, rows: [], note,
     links: { calculator: { label: L.open_calc, url: `${L[tool].url}?${calcQuery}${utm(tool)}` },
-      app: { label: L.get_app, url: `${PLAY}&referrer=${encodeURIComponent(utm(tool))}` }, sources: L.sources } };
+      app: { label: L.get_app, url: getApp(tool) }, sources: L.sources } };
 }
 const fail = (c: Card, message: string) => { c.ok = false; c.message = message; c.rows = []; return c; };
 

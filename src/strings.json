@@ -2,7 +2,7 @@
  "en": {
   "dec": ".",
   "dir": "ltr",
-  "get_app": "Get it on Google Play",
+  "get_app": "Get DogsLife on the App Store or Google Play",
   "plan_cta": "Save this plan in DogsLife",
   "open_calc": "Open the full calculator",
   "sources": "Sources and details on dogslifeapp.com",
@@ -45,7 +45,7 @@
     "copied": "Link copied",
     "print_title": "Potty schedule for a {w}-week-old puppy",
     "print_tick": "Tick a box each time your puppy goes outside at that break.",
-    "print_footer": "Track it automatically: log every break with one tap in DogsLife on Google Play.",
+    "print_footer": "Track it automatically: log every break with one tap in DogsLife on the App Store or Google Play.",
     "viz_night_none": "no planned trip"
    }
   },
@@ -220,7 +220,7 @@
  "de": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Jetzt bei Google Play",
+  "get_app": "Hol dir DogsLife im App Store oder bei Google Play",
   "plan_cta": "Plan in DogsLife speichern",
   "open_calc": "Zum vollständigen Rechner",
   "sources": "Quellen und Details auf dogslifeapp.com",
@@ -263,7 +263,7 @@
     "copied": "Link kopiert",
     "print_title": "Toilettenplan für einen {w} Wochen alten Welpen",
     "print_tick": "Hake jede Pause ab, in der dein Welpe draußen gemacht hat.",
-    "print_footer": "Automatisch festhalten: Trag jede Pause mit einem Tipp in DogsLife ein, bei Google Play.",
+    "print_footer": "Automatisch festhalten: Trag jede Pause mit einem Tipp in DogsLife ein, im App Store oder bei Google Play.",
     "viz_night_none": "keine Runde geplant"
    }
   },
@@ -438,7 +438,7 @@
  "sv": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Ladda ned på Google Play",
+  "get_app": "Ladda ned DogsLife på App Store eller Google Play",
   "plan_cta": "Spara planen i DogsLife",
   "open_calc": "Öppna hela kalkylatorn",
   "sources": "Källor och detaljer på dogslifeapp.com",
@@ -481,7 +481,7 @@
     "copied": "Länken är kopierad",
     "print_title": "Kisschema för en valp på {w} veckor",
     "print_tick": "Bocka av varje paus där valpen kissade ute.",
-    "print_footer": "Följ det automatiskt: logga varje paus med ett tryck i DogsLife på Google Play.",
+    "print_footer": "Följ det automatiskt: logga varje paus med ett tryck i DogsLife på App Store eller Google Play.",
     "viz_night_none": "ingen planerad runda"
    }
   },
@@ -656,7 +656,7 @@
  "nb": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Last ned på Google Play",
+  "get_app": "Last ned DogsLife i App Store eller på Google Play",
   "plan_cta": "Lagre planen i DogsLife",
   "open_calc": "Åpne hele kalkulatoren",
   "sources": "Kilder og detaljer på dogslifeapp.com",
@@ -699,7 +699,7 @@
     "copied": "Lenken er kopiert",
     "print_title": "Tisseplan for en valp på {w} uker",
     "print_tick": "Kryss av hver pause der valpen tisset ute.",
-    "print_footer": "Følg det automatisk: logg hver pause med ett trykk i DogsLife på Google Play.",
+    "print_footer": "Følg det automatisk: logg hver pause med ett trykk i DogsLife på App Store eller Google Play.",
     "viz_night_none": "ingen planlagt tur"
    }
   },
@@ -874,7 +874,7 @@
  "da": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Hent den i Google Play",
+  "get_app": "Hent DogsLife i App Store eller Google Play",
   "plan_cta": "Gem planen i DogsLife",
   "open_calc": "Åbn hele beregneren",
   "sources": "Kilder og detaljer på dogslifeapp.com",
@@ -917,7 +917,7 @@
     "copied": "Linket er kopieret",
     "print_title": "Tisseplan for en hvalp på {w} uger",
     "print_tick": "Sæt kryds ved hver pause, hvor hvalpen tissede udenfor.",
-    "print_footer": "Følg den automatisk: log hver pause med ét tryk i DogsLife på Google Play.",
+    "print_footer": "Følg den automatisk: log hver pause med ét tryk i DogsLife i App Store eller på Google Play.",
     "viz_night_none": "ingen planlagt tur"
    }
   },
@@ -1092,7 +1092,7 @@
  "fi": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Lataa Google Playsta",
+  "get_app": "Lataa DogsLife App Storesta tai Google Playsta",
   "plan_cta": "Tallenna suunnitelma DogsLifeen",
   "open_calc": "Avaa koko laskuri",
   "sources": "Lähteet ja lisätiedot: dogslifeapp.com",
@@ -1135,7 +1135,7 @@
     "copied": "Linkki kopioitu",
     "print_title": "Pissa-aikataulu {w} viikon ikäiselle pennulle",
     "print_tick": "Rastita jokainen tauko, jolla pentu pissasi ulos.",
-    "print_footer": "Seuraa automaattisesti: kirjaa jokainen tauko yhdellä napautuksella DogsLifessa, Google Playssa.",
+    "print_footer": "Seuraa automaattisesti: kirjaa jokainen tauko yhdellä napautuksella DogsLifessa, App Storessa tai Google Playssa.",
     "viz_night_none": "ei suunniteltua ulkoilua"
    }
   },
@@ -1310,7 +1310,7 @@
  "fr": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Disponible sur Google Play",
+  "get_app": "Téléchargez DogsLife sur l'App Store ou Google Play",
   "plan_cta": "Enregistrer ce planning dans DogsLife",
   "open_calc": "Ouvrir le calculateur complet",
   "sources": "Sources et détails sur dogslifeapp.com",
@@ -1353,7 +1353,7 @@
     "copied": "Lien copié",
     "print_title": "Planning pipi pour un chiot de {w} semaines",
     "print_tick": "Cochez chaque sortie où votre chiot a fait dehors.",
-    "print_footer": "Suivez-le automatiquement : notez chaque sortie d'un seul geste dans DogsLife, sur Google Play.",
+    "print_footer": "Suivez-le automatiquement : notez chaque sortie d'un seul geste dans DogsLife, sur l'App Store ou Google Play.",
     "viz_night_none": "aucune sortie prévue"
    }
   },
@@ -1528,7 +1528,7 @@
  "es": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Disponible en Google Play",
+  "get_app": "Consigue DogsLife en el App Store o Google Play",
   "plan_cta": "Guardar este plan en DogsLife",
   "open_calc": "Abrir la calculadora completa",
   "sources": "Fuentes y detalles en dogslifeapp.com",
@@ -1571,7 +1571,7 @@
     "copied": "Enlace copiado",
     "print_title": "Horario de pis para un cachorro de {w} semanas",
     "print_tick": "Marca cada salida en la que tu cachorro hizo pis fuera.",
-    "print_footer": "Llévalo automáticamente: registra cada salida con un toque en DogsLife, en Google Play.",
+    "print_footer": "Llévalo automáticamente: registra cada salida con un toque en DogsLife, en el App Store o Google Play.",
     "viz_night_none": "ninguna salida prevista"
    }
   },
@@ -1746,7 +1746,7 @@
  "it": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Disponibile su Google Play",
+  "get_app": "Scarica DogsLife sull'App Store o su Google Play",
   "plan_cta": "Salva questo piano in DogsLife",
   "open_calc": "Apri il calcolatore completo",
   "sources": "Fonti e dettagli su dogslifeapp.com",
@@ -1789,7 +1789,7 @@
     "copied": "Link copiato",
     "print_title": "Programma dei bisogni per un cucciolo di {w} settimane",
     "print_tick": "Spunta ogni uscita in cui il cucciolo ha fatto fuori.",
-    "print_footer": "Monitoralo in automatico: registra ogni uscita con un tocco in DogsLife, su Google Play.",
+    "print_footer": "Monitoralo in automatico: registra ogni uscita con un tocco in DogsLife, sull'App Store o su Google Play.",
     "viz_night_none": "nessuna uscita prevista"
    }
   },
@@ -1964,7 +1964,7 @@
  "pt": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Disponível no Google Play",
+  "get_app": "Obtenha a DogsLife na App Store ou no Google Play",
   "plan_cta": "Guardar este plano no DogsLife",
   "open_calc": "Abrir a calculadora completa",
   "sources": "Fontes e detalhes em dogslifeapp.com",
@@ -2007,7 +2007,7 @@
     "copied": "Link copiado",
     "print_title": "Horário de xixi para um cachorro de {w} semanas",
     "print_tick": "Assinale cada saída em que o cachorro fez xixi na rua.",
-    "print_footer": "Acompanhe automaticamente: registe cada saída com um toque na DogsLife, no Google Play.",
+    "print_footer": "Acompanhe automaticamente: registe cada saída com um toque na DogsLife, na App Store ou no Google Play.",
     "viz_night_none": "nenhuma saída prevista"
    }
   },
@@ -2182,7 +2182,7 @@
  "nl": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Download via Google Play",
+  "get_app": "Download DogsLife via de App Store of Google Play",
   "plan_cta": "Bewaar dit schema in DogsLife",
   "open_calc": "Open de volledige calculator",
   "sources": "Bronnen en details op dogslifeapp.com",
@@ -2225,7 +2225,7 @@
     "copied": "Link gekopieerd",
     "print_title": "Plasschema voor een puppy van {w} weken",
     "print_tick": "Vink elke pauze af waarin je puppy buiten plaste.",
-    "print_footer": "Houd het automatisch bij: log elke pauze met één tik in DogsLife, op Google Play.",
+    "print_footer": "Houd het automatisch bij: log elke pauze met één tik in DogsLife, in de App Store of op Google Play.",
     "viz_night_none": "geen rondje gepland"
    }
   },
@@ -2400,7 +2400,7 @@
  "pl": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Pobierz z Google Play",
+  "get_app": "Pobierz DogsLife z App Store lub Google Play",
   "plan_cta": "Zapisz ten plan w DogsLife",
   "open_calc": "Otwórz pełny kalkulator",
   "sources": "Źródła i szczegóły na dogslifeapp.com",
@@ -2443,7 +2443,7 @@
     "copied": "Link skopiowany",
     "print_title": "Plan wyjść dla szczeniaka w wieku {w} tygodni",
     "print_tick": "Zaznacz każde wyjście, podczas którego szczeniak załatwił się na dworze.",
-    "print_footer": "Śledź to automatycznie: zapisuj każde wyjście jednym dotknięciem w DogsLife z Google Play.",
+    "print_footer": "Śledź to automatycznie: zapisuj każde wyjście jednym dotknięciem w DogsLife z App Store lub Google Play.",
     "viz_night_none": "brak zaplanowanego wyjścia"
    }
   },
@@ -2618,7 +2618,7 @@
  "cs": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Stáhnout na Google Play",
+  "get_app": "Stáhněte si DogsLife v App Store nebo na Google Play",
   "plan_cta": "Uložit plán do DogsLife",
   "open_calc": "Otevřít celou kalkulačku",
   "sources": "Zdroje a podrobnosti na dogslifeapp.com",
@@ -2661,7 +2661,7 @@
     "copied": "Odkaz zkopírován",
     "print_title": "Plán venčení pro štěně ve věku {w} týdnů",
     "print_tick": "Zaškrtněte každé venčení, při kterém se štěně vyčůralo venku.",
-    "print_footer": "Sledujte to automaticky: každé venčení zapíšete jedním klepnutím v DogsLife z Google Play.",
+    "print_footer": "Sledujte to automaticky: každé venčení zapíšete jedním klepnutím v DogsLife z App Storu nebo Google Play.",
     "viz_night_none": "žádné plánované venčení"
    }
   },
@@ -2836,7 +2836,7 @@
  "ro": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Descarcă de pe Google Play",
+  "get_app": "Descarcă DogsLife din App Store sau de pe Google Play",
   "plan_cta": "Salvează planul în DogsLife",
   "open_calc": "Deschide calculatorul complet",
   "sources": "Surse și detalii pe dogslifeapp.com",
@@ -2879,7 +2879,7 @@
     "copied": "Link copiat",
     "print_title": "Programul de ieșiri pentru un cățel de {w} săptămâni",
     "print_tick": "Bifează fiecare ieșire în care cățelul și-a făcut nevoile afară.",
-    "print_footer": "Urmărește automat: notează fiecare ieșire cu o singură atingere în DogsLife, pe Google Play.",
+    "print_footer": "Urmărește automat: notează fiecare ieșire cu o singură atingere în DogsLife, din App Store sau de pe Google Play.",
     "viz_night_none": "nicio ieșire planificată"
    }
   },
@@ -3054,7 +3054,7 @@
  "tr": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Google Play'den edinin",
+  "get_app": "DogsLife'ı App Store'dan veya Google Play'den indir",
   "plan_cta": "Bu planı DogsLife'a kaydet",
   "open_calc": "Hesaplayıcının tamamını aç",
   "sources": "Kaynaklar ve ayrıntılar: dogslifeapp.com",
@@ -3097,7 +3097,7 @@
     "copied": "Bağlantı kopyalandı",
     "print_title": "{w} haftalık yavru köpek için tuvalet programı",
     "print_tick": "Yavrunuzun dışarıda tuvaletini yaptığı her molayı işaretleyin.",
-    "print_footer": "Otomatik takip edin: Google Play'deki DogsLife ile her molayı tek dokunuşla kaydedin.",
+    "print_footer": "Otomatik takip edin: App Store'daki veya Google Play'deki DogsLife ile her molayı tek dokunuşla kaydedin.",
     "viz_night_none": "planlı çıkış yok"
    }
   },
@@ -3272,7 +3272,7 @@
  "es-419": {
   "dec": ".",
   "dir": "ltr",
-  "get_app": "Disponible en Google Play",
+  "get_app": "Descarga DogsLife en el App Store o Google Play",
   "plan_cta": "Guardar este plan en DogsLife",
   "open_calc": "Abrir la calculadora completa",
   "sources": "Fuentes y detalles en dogslifeapp.com",
@@ -3315,7 +3315,7 @@
     "copied": "Enlace copiado",
     "print_title": "Horario para ir al baño de un cachorro de {w} semanas",
     "print_tick": "Marca cada salida en la que tu cachorro hizo afuera.",
-    "print_footer": "Llévalo automáticamente: registra cada salida con un toque en DogsLife, en Google Play.",
+    "print_footer": "Llévalo automáticamente: registra cada salida con un toque en DogsLife, en el App Store o Google Play.",
     "viz_night_none": "ninguna salida planeada"
    }
   },
@@ -3490,7 +3490,7 @@
  "pt-br": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Disponível no Google Play",
+  "get_app": "Baixe a DogsLife na App Store ou no Google Play",
   "plan_cta": "Salvar este plano no DogsLife",
   "open_calc": "Abrir a calculadora completa",
   "sources": "Fontes e detalhes em dogslifeapp.com",
@@ -3533,7 +3533,7 @@
     "copied": "Link copiado",
     "print_title": "Horários de xixi para um filhote de {w} semanas",
     "print_tick": "Marque cada saída em que o filhote fez xixi lá fora.",
-    "print_footer": "Acompanhe automaticamente: registre cada saída com um toque no DogsLife, no Google Play.",
+    "print_footer": "Acompanhe automaticamente: registre cada saída com um toque no DogsLife, na App Store ou no Google Play.",
     "viz_night_none": "nenhuma saída prevista"
    }
   },
@@ -3708,7 +3708,7 @@
  "ja": {
   "dec": ".",
   "dir": "ltr",
-  "get_app": "Google Play で手に入れよう",
+  "get_app": "App Store または Google Play で DogsLife を手に入れよう",
   "plan_cta": "このプランをDogsLifeに保存",
   "open_calc": "計算ツールをすべて開く",
   "sources": "出典と詳細は dogslifeapp.com で",
@@ -3751,7 +3751,7 @@
     "copied": "リンクをコピーしました",
     "print_title": "生後{w}週の子犬のトイレスケジュール",
     "print_tick": "外でトイレができた回にチェックを入れましょう。",
-    "print_footer": "自動で記録：DogsLife（Google Play）なら、トイレ休憩をワンタップで記録できます。",
+    "print_footer": "自動で記録：DogsLife（App Store・Google Play）なら、トイレ休憩をワンタップで記録できます。",
     "viz_night_none": "予定なし"
    }
   },
@@ -3926,7 +3926,7 @@
  "ko": {
   "dec": ".",
   "dir": "ltr",
-  "get_app": "Google Play에서 다운로드",
+  "get_app": "App Store 또는 Google Play에서 DogsLife 받기",
   "plan_cta": "이 플랜을 DogsLife에 저장",
   "open_calc": "전체 계산기 열기",
   "sources": "출처와 자세한 내용: dogslifeapp.com",
@@ -3969,7 +3969,7 @@
     "copied": "링크를 복사했어요",
     "print_title": "생후 {w}주 강아지 배변 스케줄",
     "print_tick": "밖에서 배변한 시간마다 체크하세요.",
-    "print_footer": "자동으로 기록하세요: Google Play의 DogsLife에서 배변을 한 번의 탭으로 기록할 수 있어요.",
+    "print_footer": "자동으로 기록하세요: App Store나 Google Play의 DogsLife에서 배변을 한 번의 탭으로 기록할 수 있어요.",
     "viz_night_none": "예정 없음"
    }
   },
@@ -4144,7 +4144,7 @@
  "zh-hant": {
   "dec": ".",
   "dir": "ltr",
-  "get_app": "在 Google Play 取得",
+  "get_app": "在 App Store 或 Google Play 下載 DogsLife",
   "plan_cta": "把這份計畫存到 DogsLife",
   "open_calc": "開啟完整計算工具",
   "sources": "資料來源與詳細說明請見 dogslifeapp.com",
@@ -4187,7 +4187,7 @@
     "copied": "已複製連結",
     "print_title": "{w} 週大幼犬的如廁時間表",
     "print_tick": "每次幼犬在戶外上廁所，就在格子裡打勾。",
-    "print_footer": "自動追蹤：用 Google Play 上的 DogsLife，輕點一下就能記錄每次如廁。",
+    "print_footer": "自動追蹤：用 App Store 或 Google Play 上的 DogsLife，輕點一下就能記錄每次如廁。",
     "viz_night_none": "無預定"
    }
   },
@@ -4362,7 +4362,7 @@
  "id": {
   "dec": ",",
   "dir": "ltr",
-  "get_app": "Dapatkan di Google Play",
+  "get_app": "Dapatkan DogsLife di App Store atau Google Play",
   "plan_cta": "Simpan rencana ini di DogsLife",
   "open_calc": "Buka kalkulator lengkap",
   "sources": "Sumber dan detail di dogslifeapp.com",
@@ -4405,7 +4405,7 @@
     "copied": "Tautan disalin",
     "print_title": "Jadwal buang air untuk anak anjing usia {w} minggu",
     "print_tick": "Centang setiap jeda saat anak anjingmu buang air di luar.",
-    "print_footer": "Catat otomatis: catat setiap jeda dengan satu ketukan di DogsLife, di Google Play.",
+    "print_footer": "Catat otomatis: catat setiap jeda dengan satu ketukan di DogsLife, di App Store atau Google Play.",
     "viz_night_none": "tidak ada rencana keluar"
    }
   },
@@ -4580,7 +4580,7 @@
  "ar": {
   "dec": ".",
   "dir": "rtl",
-  "get_app": "احصل عليه من Google Play",
+  "get_app": "احصل على DogsLife من App Store أو Google Play",
   "plan_cta": "احفظ هذه الخطة في DogsLife",
   "open_calc": "افتح الحاسبة كاملة",
   "sources": "المصادر والتفاصيل على dogslifeapp.com",
@@ -4623,7 +4623,7 @@
     "copied": "تم نسخ الرابط",
     "print_title": "جدول التبوّل لجرو بعمر {w} أسابيع",
     "print_tick": "ضع علامة على كل استراحة تبوّل فيها جروك في الخارج.",
-    "print_footer": "تابع ذلك تلقائيًا: سجّل كل استراحة بلمسة واحدة في DogsLife على Google Play.",
+    "print_footer": "تابع ذلك تلقائيًا: سجّل كل استراحة بلمسة واحدة في DogsLife على App Store أو Google Play.",
     "viz_night_none": "لا خرجة مخطّطة"
    }
   },
@@ -4798,7 +4798,7 @@
  "he": {
   "dec": ".",
   "dir": "rtl",
-  "get_app": "להורדה ב-Google Play",
+  "get_app": "הורידו את DogsLife ב-App Store או ב-Google Play",
   "plan_cta": "שמרו את התוכנית ב-DogsLife",
   "open_calc": "לפתיחת המחשבון המלא",
   "sources": "מקורות ופרטים ב-dogslifeapp.com",
@@ -4841,7 +4841,7 @@
     "copied": "הקישור הועתק",
     "print_title": "לוח זמנים לצרכים לגור בן {w} שבועות",
     "print_tick": "סמנו כל יציאה שבה הגור עשה צרכים בחוץ.",
-    "print_footer": "מעקב אוטומטי: מתעדים כל יציאה בהקשה אחת ב-DogsLife ב-Google Play.",
+    "print_footer": "מעקב אוטומטי: מתעדים כל יציאה בהקשה אחת ב-DogsLife ב-App Store או ב-Google Play.",
     "viz_night_none": "אין יציאה מתוכננת"
    }
   },
