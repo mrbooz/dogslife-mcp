@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.dogslifeapp/dogslife",
   "title": "DogsLife",
-  "description": "Puppy potty, sleep, walk, feeding, adult-weight and dog-age calculators, in 23 languages.",
+  "description": "12 dog and puppy calculators: potty, sleep, walks, food, weight, water, vaccines. 23 languages.",
   "websiteUrl": "https://dogslifeapp.com",
   "icons": [
     {
@@ -17,7 +17,7 @@
     "url": "https://github.com/mrbooz/dogslife-mcp",
     "source": "github"
   },
-  "version": "1.1.2",
+  "version": "1.2.0",
   "remotes": [
     {
       "type": "streamable-http",

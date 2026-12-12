@@ -19,6 +19,12 @@ Puppy and dog care calculators for AI assistants, from [DogsLife](https://dogsli
 | `calculate_puppy_feeding_schedule` | Meals a day for the puppy's age, meal times and when to switch to adult food |
 | `calculate_puppy_adult_weight` | Estimated adult weight from age and current weight |
 | `calculate_dog_human_age` | A dog's age in human years (AVMA chart) |
+| `calculate_dog_calories` | Daily calories for a healthy adult dog (2 to 49 kg) from its ideal weight and activity (WSAVA ranges) |
+| `calculate_dog_ideal_weight` | Ideal weight from current weight and the WSAVA 9-point body condition score |
+| `calculate_dog_water_intake` | Normal daily water for the dog's weight, the too-much threshold, and an optional measured day |
+| `calculate_puppy_age` | A puppy's age in weeks and days from its date of birth, with typical sleep, pee breaks and vaccination stage |
+| `calculate_puppy_food_amount` | Grams of food per day and per meal for a puppy (8 weeks to 12 months), FEDIAF growth formula |
+| `calculate_puppy_vaccination_dates` | Core vaccination dates from the date of birth (and first dose), WSAVA 2024 guidelines |
 
 Results come back as text plus a card with a summary and a day timeline (MCP Apps / ChatGPT Apps UI resource).
 General guidance from vet and kennel-club sources, not veterinary advice.

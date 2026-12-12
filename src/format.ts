@@ -1,7 +1,8 @@
 /* Turns a calc.ts result into the answer in the user's language, with the same strings and the same lane picture
    as the website calculators (strings.json is exported from the tools' front matter by content/export_mcp_strings.py). */
 import S from './strings.json';
-import { potty, sleep, fmt, Potty, Sleep, walk, feeding, adultSize, humanAge, Energy } from './calc';
+import { potty, sleep, fmt, Potty, Sleep, walk, feeding, adultSize, humanAge, Energy, calories, Activity, idealWeight, water,
+  puppyAge, foodAmount, Analysis, vaccination, plusYear, VACC_W } from './calc';
 
 type Lang = keyof typeof S;
 export const LANGS = Object.keys(S) as Lang[];
@@ -38,7 +39,7 @@ export type Lane = { lane: 'potty' | 'sleep' | 'move' | 'food'; title: string; s
     labels?: { m: number; t: string }[]; marks?: number[] }[];
   key?: { cls: string | null; t: string }[] };
 export type Card = {
-  tool: 'potty' | 'sleep' | 'walk' | 'feed' | 'size' | 'age'; language: Lang; dir: string; ok: boolean;
+  tool: 'potty' | 'sleep' | 'walk' | 'feed' | 'size' | 'age' | 'kcal' | 'ideal' | 'water' | 'pupage' | 'food' | 'vacc'; language: Lang; dir: string; ok: boolean;
   title: string; rows: Row[]; lane?: Lane;
   listTitle?: string; list?: { time: string; label: string; night: boolean }[];
   pattern?: string; notes?: string[]; note: string; message?: string;
@@ -107,7 +108,7 @@ export function sleepCard(age: number, unit: 'weeks' | 'months', wake: string, b
   return { card, r };
 }
 
-type ToolKey = 'walk' | 'feed' | 'size' | 'age';
+type ToolKey = 'walk' | 'feed' | 'size' | 'age' | 'kcal' | 'ideal' | 'water' | 'pupage' | 'food' | 'vacc';
 function baseCard(tool: ToolKey, lang: Lang, note: string, calcQuery = ''): Card {
   const L = S[lang];
   return { tool, language: lang, dir: L.dir, ok: true, title: L[tool].title, rows: [], note,
@@ -172,6 +173,98 @@ export function humanAgeCard(years: number, months: number, lang: Lang): Card {
   const h = humanAge(years, months), c = baseCard('age', lang, t.note);
   if (h === null) return fail(c, t.invalid);
   c.rows = [{ label: t.r_human, value: f(t.human_v, { n: Math.round(h) }) }, { label: t.r_senior, value: t.senior_v }];
+  return c;
+}
+
+/* ---- The six calculators added 2026-12-12: rows and paragraphs exactly as the website scripts render them. ---- */
+type T = Record<string, string>;
+const ui = (lang: Lang, k: ToolKey) => (S[lang] as unknown as Record<string, { ui: T }>)[k].ui;
+// {k|one|other}: 'one' when the value is 1 (puppy-age-calculator.js), then the plain {k}.
+const fp = (s: string, o: Record<string, string | number>) => f(String(s).replace(/\{(\w+)\|([^|}]*)\|([^}]*)\}/g, (_, k, a, b) => (+o[k] === 1 ? a : b)), o);
+
+export function caloriesCard(weight: number, unit: 'kg' | 'lb', act: Activity, lang: Lang): Card {
+  const t = ui(lang, 'kcal'), r = calories(weight, unit, act), c = baseCard('kcal', lang, t.note);
+  if (!r) return fail(c, t.invalid);
+  c.rows = [{ label: t.r_range, value: f(t.kcal_v, { a: r.range[0], b: r.range[1] }) },
+    { label: t.r_start, value: f(t['start_' + act], { n: r.start }) }, { label: t.r_meals, value: f(t.meals_v, { n: r.meal }) }];
+  return c;
+}
+
+export function idealWeightCard(weight: number, unit: 'kg' | 'lb', score: number, lang: Lang): Card {
+  const L = S[lang], t = ui(lang, 'ideal'), r = idealWeight(weight, unit, score);
+  const c = baseCard('ideal', lang, r ? t['note_' + r.cls] : t.note_ideal);
+  if (!r) return fail(c, t.invalid);
+  const wt = (x: number) => (Math.round(x * 10) / 10).toFixed(1).replace('.', L.dec) + ' ' + t[unit];
+  if (r.cls === 'under') c.rows = [{ label: t.r_class, value: f(t.c_under, { s: r.score }) }, { label: t.r_ideal, value: t.under_v }];
+  else if (r.cls === 'ideal') c.rows = [{ label: t.r_class, value: f(t.c_ideal, { s: r.score }) }, { label: t.r_ideal, value: f(t.ideal_same, { w: wt(r.ideal!) }) }];
+  else c.rows = [{ label: t.r_class, value: f(t.c_over, { s: r.score }) }, { label: t.r_over, value: f(t.over_v, { p: r.overPct! }) },
+    { label: t.r_ideal, value: f(t.ideal_v, { w: wt(r.ideal!) }) }, { label: t.r_diff, value: f(t.diff_v, { w: wt(r.diff!) }) }];
+  return c;
+}
+
+export function waterCard(weight: number, unit: 'kg' | 'lb', drankMl: number | undefined, lang: Lang): Card {
+  const L = S[lang], t = ui(lang, 'water'), r = water(weight, unit, drankMl), c = baseCard('water', lang, t.note);
+  if (r === 'weight') return fail(c, t.invalid);
+  if (r === 'drank') return fail(c, t.invalid_drank);
+  const ml = (x: number) => x >= 1000 ? (x / 1000).toFixed(1).replace('.', L.dec) + ' l' : String(Math.round(x / 10) * 10) + ' ml';
+  c.rows = [{ label: t.r_range, value: f(t.range_v, { a: ml(r.lo), b: ml(r.hi), oa: Math.round(r.lo / 29.5735), ob: Math.round(r.hi / 29.5735) }) },
+    { label: t.r_vet, value: f(t.vet_v, { v: ml(r.vet) }) }];
+  if (r.verdict) c.rows.push({ label: t.r_yours, value: f(t.yours_v, { n: Math.round(r.perKg!) }) }, { label: t.r_verdict, value: t[r.verdict] });
+  return c;
+}
+
+export function puppyAgeCard(birth: string, today: number, lang: Lang): Card {
+  const L = S[lang], t = ui(lang, 'pupage'), r = puppyAge(birth, today), c = baseCard('pupage', lang, t.note);
+  if (!r) return fail(c, t.invalid);
+  c.rows = [{ label: t.r_age, value: fp(t.age_v, { w: r.wk, d: r.days - r.wk * 7 }) },
+    { label: t.r_months, value: r.months < 1 ? t.months_under : f(t.months_v, { m: String(Math.round(r.months * 10) / 10).replace('.', L.dec) }) },
+    { label: t.r_sleep, value: f(t.sleep_v, { a: r.sleep.lo, b: r.sleep.hi }) }, { label: t.r_pee, value: t[r.pee] }, { label: t.r_vacc, value: t[r.vacc] }];
+  if (r.days < 56) c.rows.push({ label: t.r_home, value: fp(t.home_wait, { n: 56 - r.days }) });
+  else if (r.weeks < 12) c.rows.push({ label: t.r_home, value: t.home_ok });
+  return c;
+}
+
+export function foodAmountCard(weight: number, adult: number, unit: 'kg' | 'lb', age: number, ageUnit: 'weeks' | 'months',
+  energyPer100g: number | undefined, analysis: Analysis | undefined, lang: Lang): Card {
+  const t = ui(lang, 'food'), r = foodAmount(weight, adult, unit, age, ageUnit, energyPer100g, analysis), c = baseCard('food', lang, t.note);
+  if (r === 'invalid') return fail(c, t.invalid);
+  if (r === 'energy') return fail(c, t.invalid_energy);
+  if (r === 'calc') return fail(c, t.invalid_calc);
+  const rg = (x: number) => x < 100 ? Math.round(x) : Math.round(x / 5) * 5, m = r.meals;
+  c.rows = [{ label: t.r_share, value: f(t.share_v, { p: Math.round(r.share * 100) }) }, { label: t.r_kcal, value: f(t.kcal_v, { n: Math.round(r.kcal / 10) * 10 }) }];
+  if (r.estimated) c.rows.push({ label: t.r_food_energy, value: f(t.food_energy_v, { n: Math.round(r.per100) }) });
+  c.rows.push({ label: t.r_grams, value: f(t.grams_v, { g: rg(r.grams) }) },
+    { label: t.r_meals, value: m[0] === m[1] ? f(t.meals_v1, { g: rg(r.grams / m[0]), n: m[0] }) : f(t.meals_v2, { a: rg(r.grams / m[1]), b: rg(r.grams / m[0]), m: m[0], n: m[1] }) });
+  c.notes = [t.check];
+  return c;
+}
+
+export function vaccinationCard(birth: string, first: string | undefined, today: number, lang: Lang): Card {
+  const t = ui(lang, 'vacc'), r = vaccination(birth, first, today), c = baseCard('vacc', lang, t.note);
+  if (typeof r === 'string') return fail(c, t[r]);
+  let df: Intl.DateTimeFormat | null = null;
+  try { df = new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch { /* ISO dates */ }
+  const ds = (day: number) => { const d = new Date(day * 86400000); return df ? df.format(d) : d.toISOString().slice(0, 10); };
+  const b = r.b, dose = (day: number) => f(t.dose_v, { d: ds(day), w: Math.floor((day - b) / 7) });
+  if (r.kind === 'late') {
+    c.rows = [{ label: t.r_first_given, value: dose(r.first) }, { label: t.r_year, value: f(t.year_v, { d: ds(plusYear(b)) }) }];
+    c.notes = [t.late_first];
+    return c;
+  }
+  const notes: string[] = [];
+  if (r.kind === 'window') {
+    c.rows = [{ label: t.r_first_window, value: f(t.first_window_v, { a: ds(r.firstFrom), b: ds(r.firstTo) }) }, { label: t.r_repeat, value: t.repeat_v },
+      { label: t.r_final, value: f(t.final_v, { d: ds(r.final) }) }, { label: t.r_example, value: f(t.example_v, { a: ds(r.example[0]), b: ds(r.example[1]), c: ds(r.example[2]) }) }];
+  } else {
+    notes.push(t.plan_title);
+    c.rows = [{ label: t.r_first_given, value: dose(b + r.doses[0]) }];
+    for (let i = 1; i < r.doses.length; i++) c.rows.push({ label: f(t[i === r.doses.length - 1 ? 'dose_last' : 'dose_n'], { i: i + 1 }), value: dose(b + r.doses[i]) });
+  }
+  c.rows.push({ label: t.r_26, value: f(t.v26, { d: ds(b + VACC_W.W26), e: ds(b + Math.max(140, r.last + 28)) }) },
+    { label: t.r_year, value: f(t.year_v, { d: ds(plusYear(b)) }) }, { label: t.r_walks, value: f(t.walks_v, { a: ds(b + r.last + 14), b: ds(b + r.last + 28) }) });
+  if (r.kind === 'plan') notes.push(t.plan_note);
+  notes.push(t.walks_note);
+  c.notes = notes;
   return c;
 }
 

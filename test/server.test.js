@@ -56,7 +56,7 @@ test('sleep needs: months, client locale fallback, invalid ages', async () => {
   const c = await client();
   let r = await c.callTool({ name: 'calculate_puppy_sleep_needs', arguments: { age: 4, unit: 'months', wake: '06:30', bedtime: '21:30' }, _meta: { 'openai/locale': 'pt-BR' } });
   assert.strictEqual(r.structuredContent.language, 'pt-br'); assert.strictEqual(r.structuredContent.ok, true);
-  assert.match(r.structuredContent.links.app.url, /^https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.mrbooz\.dogslife&referrer=utm_source%3Dchatgpt/);
+  assert.match(r.structuredContent.links.app.url, /^https:\/\/dogslifeapp\.com\/get\?tool=\w+&src=chatgpt/);
   r = await c.callTool({ name: 'calculate_puppy_sleep_needs', arguments: { age: 5, unit: 'weeks' } });
   assert.strictEqual(r.structuredContent.ok, false); assert.match(r.content[0].text, /8 weeks to 24 months/);
   r = await c.callTool({ name: 'calculate_puppy_potty_schedule', arguments: { age_weeks: 60, language: 'xx' } });
